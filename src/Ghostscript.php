@@ -452,9 +452,9 @@ class Ghostscript
         if (null === $this->getInputFile()) {
             return '';
         }
-        $string  = '"' . self::getGsPath() . '"';
+        $string  = escapeshellarg(self::getGsPath());
         $string .= ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH';
-        $string .= ' -sOutputFile="' . $this->getOutputFileName() . '"';
+        $string .= ' -sOutputFile=' . escapeshellarg($this->getOutputFileName());
         $string .= $this->getDevice()->getParameterString();
         $string .= ' -r' . $this->getResolution();
         if ($this->isTextAntiAliasingSet()) {
@@ -479,17 +479,17 @@ class Ghostscript
         // As of GS 8.71 there should be a different way to do that.
         if ($this->defaultProfile) {
             foreach ($this->defaultProfile as $profile) {
-                $string .= ' "' . $profile . '"';
+                $string .= ' ' . escapeshellarg($profile);
             }
         }
         $deviceProfile = $this->getDeviceProfile();
         if (false !== $deviceProfile) {
-            $string .= ' "' . $deviceProfile . '"';
+            $string .= ' ' . escapeshellarg($deviceProfile);
         }
 
         $string .= $this->getPageRangeString();
 
-        $string .= ' "' . $this->getInputFile() . '"';
+        $string .= ' ' . escapeshellarg($this->getInputFile());
         return $string;
     }
 

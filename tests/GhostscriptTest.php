@@ -186,48 +186,48 @@ class GhostscriptTest extends TestCase
         $f = new Ghostscript();
         $dir = __DIR__ . DIRECTORY_SEPARATOR . 'support' . DIRECTORY_SEPARATOR;
         $filename = $dir . 'test.pdf';
-        $path = '"' . Ghostscript::getGsPath() . '"';
+        $path = "'" . Ghostscript::getGsPath() . "'";
         $this->assertEquals('', $f->getRenderString());
         $f->setInputFile($filename);
         $expect = $path
-                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile="'
+                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile=\''
                 . $dir
-                . 'output.png" -sDEVICE=pngalpha -r72 "'
+                . 'output.png\' -sDEVICE=pngalpha -r72 \''
                 . $filename
-                . '"';
+                . "'";
         $this->assertEquals($expect, $f->getRenderString());
         $f->setTextAntiAliasing(Ghostscript::ANTIALIASING_HIGH);
         $expect = $path
-                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile="'
+                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile=\''
                 . $dir
-                . 'output.png" -sDEVICE=pngalpha -r72 -dTextAlphaBits=4 "'
+                . 'output.png\' -sDEVICE=pngalpha -r72 -dTextAlphaBits=4 \''
                 . $filename
-                . '"';
+                . "'";
         $this->assertEquals($expect, $f->getRenderString());
         $f->setGraphicsAntiAliasing(Ghostscript::ANTIALIASING_HIGH);
         $expect = $path
-                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile="'
+                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile=\''
                 . $dir
-                . 'output.png" -sDEVICE=pngalpha -r72 -dTextAlphaBits=4 -dGraphicsAlphaBits=4 "'
+                . 'output.png\' -sDEVICE=pngalpha -r72 -dTextAlphaBits=4 -dGraphicsAlphaBits=4 \''
                 . $filename
-                . '"';
+                . "'";
         $this->assertEquals($expect, $f->getRenderString());
         $f->setTextAntiAliasing(Ghostscript::ANTIALIASING_NONE);
         $expect = $path
-                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile="'
+                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile=\''
                 . $dir
-                . 'output.png" -sDEVICE=pngalpha -r72 -dTextAlphaBits=1 -dGraphicsAlphaBits=4 "'
+                . 'output.png\' -sDEVICE=pngalpha -r72 -dTextAlphaBits=1 -dGraphicsAlphaBits=4 \''
                 . $filename
-                . '"';
+                . "'";
         $this->assertEquals($expect, $f->getRenderString());
         $f->setDevice('jpeg');
         $expect = $path
-                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile="'
+                . ' -dSAFER -dQUIET -dNOPLATFONTS -dNOPAUSE -dBATCH -sOutputFile=\''
                 . $dir
-                . 'output.jpeg" -sDEVICE=jpeg -dJPEGQ=75 -dQFactor=0.75 -r72 -dTextAlphaBits=1'
-                . ' -dGraphicsAlphaBits=4 "'
+                . 'output.jpeg\' -sDEVICE=jpeg -dJPEGQ=75 -dQFactor=0.75 -r72 -dTextAlphaBits=1'
+                . ' -dGraphicsAlphaBits=4 \''
                 . $filename
-                . '"';
+                . "'";
         $this->assertEquals($expect, $f->getRenderString());
     }
 
